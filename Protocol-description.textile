@@ -1,0 +1,5 @@
+Each Bindy connection is a sequence of messages over a TCP connection. Each message consists of the message header packet and message body packet, sent one after the other. Every packet is encrypted and authenticated with AES. Their structure is as follows:
+Message header: fixed size, 8 bytes for the header data + 16 bytes for the IV + 16 bytes for the auth.data.
+Message body: variable size, defined in the message header + 16 bytes for the IV + 16 bytes for the auth.data.
+
+Each Bindy class instance keeps a configurable number of connections to its peers. The link information data is saved in settings file. Other than known peers the client sends and listens to the local-area network broadcasts and optionally may perform a heuristical search for addresses in IPv4 space to discover peers.
