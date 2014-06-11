@@ -4,6 +4,6 @@ A connection is established through a two-way handshake. First, the client (a pa
 Each message consists of the message header packet and message body packet, sent one after the other. Every packet is encrypted and authenticated with AES. Their structure is as follows:
 Message header, fixed size: encrypted header data + MAC (8 + 16 bytes).
 Message body, variable size: encrypted message + MAC (length defined in message header + 16 bytes).
-IV for the first encryption/decryption stage (message header) is taken from the last 16 bytes of the last packet, IV for the second encryption/decryption stage (message body) is taked from the last 16 bytes of the encrypted message header.
+IV for the message header is taken from the last 16 bytes of the last packet, IV for the message body is taked from the last 16 bytes of the encrypted message header.
 
 Each Bindy class instance keeps a configurable number of connections to its peers. The link information data is saved in settings file. Other than known peers the client sends and listens to the local-area network broadcasts and optionally may perform a heuristical search for addresses in IPv4 space to discover peers.
