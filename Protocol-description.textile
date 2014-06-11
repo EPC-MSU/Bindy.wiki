@@ -1,9 +1,11 @@
 Each Bindy connection is a sequence of messages over a TCP connection.
 A connection is established through a two-way handshake. First, the client (a party that initiates the connection) sends fixed size unencrypted username identifier and an IV. Upon receiving this data the server (a party that receives the connection) generates session key, encrypts it with user secret key and replies with the standard "set session key" encrypted message packet. The client should decrypt the packet, and reply with "session key set" message packet encrypted with session key. The server should decrypt the packet and reply with "connection established" message packet. After this connection is considered established.
-
+!https://cloud.githubusercontent.com/assets/7059193/3246980/344da540-f180-11e3-9cd3-8f2637f86907.png!
 Each message consists of the message header packet and message body packet, sent one after the other. Every packet is encrypted and authenticated with AES. Their structure is as follows:
 Message header, fixed size: encrypted header data + MAC (8 + 16 bytes).
 Message body, variable size: encrypted message + MAC (length defined in message header + 16 bytes).
 IV for the message header is taken from the last 16 bytes of the last packet, IV for the message body is taked from the last 16 bytes of the encrypted message header.
+!https://cloud.githubusercontent.com/assets/7059193/3246978/344a776c-f180-11e3-83c1-49ee92180f6b.png!
+!https://cloud.githubusercontent.com/assets/7059193/3246979/344cad84-f180-11e3-988c-842081e53057.png!
 
 Each Bindy class instance keeps a configurable number of connections to its peers. The link information data is saved in settings file. Other than known peers the client sends and listens to the local-area network broadcasts and optionally may perform a heuristical search for addresses in IPv4 space to discover peers.
