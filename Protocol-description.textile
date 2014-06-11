@@ -1,5 +1,9 @@
-Each Bindy connection is a sequence of messages over a TCP connection. Each message consists of the message header packet and message body packet, sent one after the other. Every packet is encrypted and authenticated with AES. Their structure is as follows:
-Message header: fixed size, 8 bytes for the header data + 16 bytes for the IV + 16 bytes for the auth.data.
-Message body: variable size, defined in the message header + 16 bytes for the IV + 16 bytes for the auth.data.
+Each Bindy connection is a sequence of messages over a TCP connection.
+A connection is established through a two-way handshake. First, the client (a party that initiates the connection) sends fixed size unencrypted username identifier and an IV. Upon receiving this data the server (a party that receives the connection) generates session key, encrypts it with user secret key and replies with the standard "set session key" encrypted message packet. The client should decrypt the packet, and reply with "session key set" message packet encrypted with session key. The server should decrypt the packet and reply with "connection established" message packet. After this connection is considered established.
+
+Each message consists of the message header packet and message body packet, sent one after the other. Every packet is encrypted and authenticated with AES. Their structure is as follows:
+Message header, fixed size: encrypted header data + MAC (8 + 16 bytes).
+Message body, variable size: encrypted message + MAC (length defined in message header + 16 bytes).
+IV for the first encryption/decryption stage (message header) is taken from the last 16 bytes of the last packet, IV for the second encryption/decryption stage (message body) is taked from the last 16 bytes of the encrypted message header.
 
 Each Bindy class instance keeps a configurable number of connections to its peers. The link information data is saved in settings file. Other than known peers the client sends and listens to the local-area network broadcasts and optionally may perform a heuristical search for addresses in IPv4 space to discover peers.
