@@ -10,15 +10,15 @@ Destroys the class object and releases its resources.
 
 h3. Public methods of the Bindy class:
 
-* *result_t connect (in_addr ipv4);*
+* *void connect (in_addr ipv4);*
 
 Connects to the node at the "ipv4" address.
 
-* *result_t set_handler (void (&#42; datasink)(std::string nodename, std::string data));*
+* *void set_handler (void (&#42; datasink)(std::string nodename, std::string data));*
 
 Sets the callback function which will receive unstructured data from the peers. Its parameters are node name, which sent the data, and the data itself.
 
-* *result_t send_data (std::string nodename, std::string data);*
+* *void send_data (std::string nodename, std::string data);*
 
 Sends data to the node "nodename".
 
