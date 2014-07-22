@@ -14,11 +14,14 @@ h3. Public methods of the Bindy class:
 
 Connects to the node at the "ipv4" address.
 
-* *void set_handler (void (&#42; datasink)(std::vector&lt;char&gt; node_id, std::vector&lt;char&gt; data));*
+* *void set_handler (void (&#42; datasink)(uint32_t connection_id, std::vector&lt;char&gt; data));*
 
 Sets the callback function which will receive unstructured data from the peers. Its parameters are node identifier for the node which sent the data, and the data itself.
 
-* *void send_data (std::vector&lt;char&gt; node_id, std::vector&lt;char&gt; data);*
+* *void send_data (uint32_t connection_id, std::vector&lt;char&gt; data);*
 
 Sends data to the node identified by the "node_id". Identifier is unique during the Bindy class lifetime and is set at the moment Bindy accepts the connection.
 
+* *connection_info get_connection_information(uint32_t connection_id);*
+
+Gets connection_info structure which contains all relevant information about the connection identified by connection_id.
