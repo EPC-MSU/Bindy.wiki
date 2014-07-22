@@ -16,11 +16,11 @@ Connects to the node at the "ipv4" address.
 
 * *void set_handler (void (&#42; datasink)(uint32_t connection_id, std::vector&lt;char&gt; data));*
 
-Sets the callback function which will receive unstructured data from the peers. Its parameters are node identifier for the node which sent the data, and the data itself.
+Sets the callback function which will receive unstructured data from the peers. Its parameters are connection identifier for the connection to the node which sent the data, and the data itself.
 
 * *void send_data (uint32_t connection_id, std::vector&lt;char&gt; data);*
 
-Sends data to the node identified by the "node_id". Identifier is unique during the Bindy class lifetime and is set at the moment Bindy accepts the connection.
+Sends data to the established connection identified by the "connection_id". Identifier is unique during the Bindy class lifetime and is set at the moment Bindy accepts the connection.
 
 * *connection_info get_connection_information(uint32_t connection_id);*
 
