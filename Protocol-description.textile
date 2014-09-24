@@ -1,6 +1,6 @@
 Each Bindy connection is a sequence of messages over a TCP connection.
 A connection is established through a two-way handshake. First, a party that initiates the connection (called "A" on the diagram) sends fixed size unencrypted username identifier and an IV. Upon receiving this data a party that receives the connection (called "B" on the diagram) generates session key, encrypts it with user secret key and replies with the standard "set session key" encrypted message packet. Upon receiving this "set session key" packet "A" should decrypt it, and reply with "link information" message packet encrypted with session key. Upon receiving this "link information" packet "B" should decrypt it and reply with "link information" message packet encrypted with session key. After this connection is considered established. Both parties continue to use session key to encrypt messages. Both "A" and "B" may send a message into an established channel at any time.
-!https://cloud.githubusercontent.com/assets/7059193/3298487/03a07248-f602-11e3-8109-e671602c76f0.png!
+!https://cloud.githubusercontent.com/assets/7059193/4386587/e07cca1e-43d1-11e4-8785-ae6e1dc93f75.png!
 Each message consists of the message header packet and message body packet, sent one after the other. Every packet is encrypted and authenticated with AES. Their structure is as follows:
 Message header, fixed size: encrypted header data + MAC (8 + 16 bytes).
 Message body, variable size: encrypted message + MAC (length defined in message header + 16 bytes).
