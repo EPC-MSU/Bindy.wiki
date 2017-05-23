@@ -49,5 +49,46 @@ Request payload contains:
 * Name for the new user(utf8-encoded string up to 128 bytes long);
 * 16 bytes long AES-128 key;
 
+![request](https://cloud.githubusercontent.com/assets/3274505/26349916/1c9f1484-3fba-11e7-9df1-57b4feae1480.png)
+
 Reply payload contains:
 * 16 bytes long UUID for the newly created user on remote Bindy instance;
+
+![response](https://cloud.githubusercontent.com/assets/3274505/26349925/2010bfd2-3fba-11e7-9346-21089142507e.png)
+
+### PacketDelUser
+This message triggers user removal on remote Bindy instance.
+
+Request payload contains:
+* UUID of the user to be deleted on remote Bindy instance;
+
+![image](https://cloud.githubusercontent.com/assets/3274505/26349927/244ba968-3fba-11e7-9afa-741df06c8140.png)
+
+Reply contains no payload and serves merely as a confirmation.
+
+![image](https://cloud.githubusercontent.com/assets/3274505/26349930/261b4d48-3fba-11e7-8876-bb660ec0e142.png)
+
+### PacketChangeKey
+This message triggers key replacement for specified user on remote Bindy instance.
+
+Request payload contains:
+* User UUID on remote Bindy host;
+* New 16 bytes long AES-128 key;
+
+![image](https://cloud.githubusercontent.com/assets/3274505/26349932/280ea3a2-3fba-11e7-9e50-7bef868eadb9.png)
+
+Reply contains no payload and serves merely as a confirmation.
+
+![image](https://cloud.githubusercontent.com/assets/3274505/26349936/29c7ab76-3fba-11e7-97f7-c5c5afcb3e4b.png)
+
+### PacketSetMaster
+This message triggers master user change to specified user;
+
+Request payload contains:
+* User UUID to be deleted on remote Bindy host;
+
+![image](https://cloud.githubusercontent.com/assets/3274505/26349943/2c7b32fc-3fba-11e7-8187-c19620498f31.png)
+
+Reply contains no payload and serves merely as a confirmation.
+
+![image](https://cloud.githubusercontent.com/assets/3274505/26349947/2e562b4a-3fba-11e7-93f8-4026018db36b.png)
